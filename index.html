@@ -1,301 +1,208 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zhiwu Wang — Mathematics</title>
-  <style>
-    :root {
-      --bg: #fcfcfb;
-      --surface: #ffffff;
-      --ink: #1f2937;
-      --muted: #4f5966;
-      --line: #d9dee5;
-      --line-dark: #bcc5d0;
-      --accent: #1d4ed8;
-      --maxw: 980px;
-      --radius: 10px;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zhiwu Wang — Mathematics</title>
 
-    * { box-sizing: border-box; }
+    <style>
+        @font-face {
+            font-family: "Latin Modern";
+            src: url("fonts/lmroman10-regular.otf");
+            font-style: normal;
+        }
 
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "Georgia", "Times New Roman", serif;
-      font-size: 18px;
-      line-height: 1.72;
-    }
+        @font-face {
+            font-family: "Latin Modern";
+            src: url("fonts/lmroman10-italic.otf");
+            font-style: italic;
+        }
 
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
+        @font-face {
+            font-family: "Latin Modern Display";
+            src: url("fonts/lmroman17-regular.otf");
+        }
 
-    a:hover {
-      text-decoration: underline;
-      text-underline-offset: 0.18em;
-    }
+        body {
+            margin: clamp(1.5rem, 4vh, 3rem) auto;
+            width: min(88%, 950px);
+            background: #f9f9f6;
+            color: #202c30;
+            font-family: "Latin Modern", Georgia, serif;
+            font-size: clamp(18px, 1.5vw, 20px);
+            line-height: 1.55;
+        }
 
-    .container {
-      width: min(calc(100% - 2rem), var(--maxw));
-      margin: 0 auto;
-    }
+        /* Navigation */
 
-    header {
-      border-bottom: 1px solid var(--line);
-      background: rgba(252, 252, 251, 0.96);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: clamp(1em, 5vw, 2.5em);
+            padding-bottom: 1em;
+            margin-bottom: clamp(2rem, 6vh, 4rem);
+            border-bottom: 1px solid #bccac6;
+            font-size: 1.08em;
+        }
 
-    nav {
-      width: min(calc(100% - 2rem), var(--maxw));
-      margin: 0 auto;
-      padding: 0.95rem 0;
-      display: flex;
-      gap: 1.15rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      font-size: 1rem;
-    }
+        a {
+            color: #8b3e28;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.24em;
+        }
 
-    nav a {
-      color: var(--muted);
-    }
+        a:hover {
+            color: #182e31;
+        }
 
-    nav a.active {
-      color: var(--ink);
-      font-weight: 600;
-    }
+        /* Introduction */
 
-    main {
-      padding: 3.75rem 0 4.2rem;
-    }
+        .intro {
+            display: grid;
+            grid-template-columns: 29% 1fr;
+            column-gap: 7%;
+            align-items: center;
+        }
 
-    .hero {
-      padding-bottom: 2.7rem;
-      border-bottom: 1px solid var(--line);
-    }
+        h1 {
+            margin: 0;
+            font-family: "Latin Modern Display", Georgia, serif;
+            font-size: clamp(2.5rem, 5vw, 3.6rem);
+            font-weight: normal;
+            line-height: 1.1;
+            letter-spacing: -0.025em;
+        }
 
-    .kicker {
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.9rem;
-    }
+        p {
+            margin: 0.85em 0;
+        }
 
-    h1 {
-      margin: 0;
-      font-size: clamp(3.2rem, 7vw, 5.2rem);
-      line-height: 1.02;
-      font-weight: 600;
-      letter-spacing: -0.04em;
-      white-space: nowrap;
-    }
+        /* Personal photograph */
 
-    .subtitle {
-      margin: 0.7rem 0 0;
-      font-size: 1.2rem;
-      color: var(--muted);
-      font-style: italic;
-    }
+        .portrait {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            background: #e4e9e6;
+            align-self: start;
+            margin-top: 0.45em;
+        }
 
-    .intro-text {
-      max-width: 760px;
-      margin-top: 1.65rem;
-    }
+        .portrait::before,
+        .portrait::after {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border: solid #6d827d;
+            border-width: 1px 0 0 1px;
+            top: -5px;
+            left: -5px;
+        }
 
-    .lead {
-      margin: 0;
-      font-size: 1.12rem;
-      color: var(--ink);
-    }
+        .portrait::after {
+            inset: auto -5px -5px auto;
+            transform: rotate(180deg);
+        }
 
-    .lead + .lead {
-      margin-top: 0.95rem;
-      color: var(--muted);
-    }
+        .portrait img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 35%;
+            display: block;
+        }
 
-    .section {
-      margin-top: 2.75rem;
-    }
+        /* Blow-up illustration */
 
-    .section-header {
-      margin-bottom: 1.3rem;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
+        figure {
+            width: min(100%, 650px);
+            margin: clamp(2rem, 5vh, 4rem) auto 0;
+        }
 
-    .section-header h2 {
-      margin: 0;
-      font-size: 1.4rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
+        figure img {
+            display: block;
+            width: 100%;
+        }
 
-    .section-header span {
-      color: var(--muted);
-      font-size: 1.03rem;
-      font-style: italic;
-    }
+        /* Mobile layout */
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.7rem;
-    }
+        @media (max-width: 720px) {
+            .intro {
+                row-gap: 1.2em;
+            }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 1.55rem 1.55rem 1.45rem;
-      min-height: 13.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
+            article {
+                display: contents;
+            }
 
-    .card h3 {
-      margin: 0;
-      font-size: 1.24rem;
-      font-weight: 600;
-      line-height: 1.35;
-    }
+            .portrait {
+                margin: 0;
+            }
 
-    .card p {
-      margin: 0.85rem 0 0;
-      color: var(--muted);
-      font-size: 1.04rem;
-      line-height: 1.62;
-    }
+            h1 {
+                font-size: clamp(1.7rem, 7vw, 2.8rem);
+            }
 
-    .card a {
-      display: inline-block;
-      margin-top: 1.35rem;
-      font-size: 1.04rem;
-      font-weight: 600;
-    }
+            .bio {
+                grid-column: 1 / -1;
+            }
 
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 1.25rem 0 2rem;
-      color: var(--muted);
-      font-size: 1rem;
-      text-align: center;
-    }
+            p {
+                margin: 0;
+            }
 
-    footer p {
-      margin: 0;
-    }
-
-    @media (max-width: 860px) {
-      body {
-        font-size: 17px;
-      }
-
-      main {
-        padding-top: 2.8rem;
-      }
-
-      h1 {
-        font-size: clamp(2.8rem, 13vw, 4.5rem);
-        white-space: normal;
-      }
-
-      .grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-      }
-
-      .card {
-        min-height: auto;
-      }
-    }
-  </style>
+            figure img {
+                max-height: 52vh;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<header>
-  <nav>
-    <a href="./index.html" class="active">Home</a>
-    <a href="./notes.html">Notes</a>
-    <a href="./projects.html">Projects</a>
-    <a href="./teaching.html">Teaching</a>
-    <a href="./about.html">About</a>
-    <a href="./cv.html">CV</a>
-  </nav>
-</header>
+    <nav>
+        <a href="./cv.html">CV</a>
+        <a href="./projects.html">Research</a>
+        <a href="./notes.html">Notes</a>
+    </nav>
 
-<main>
-  <div class="container">
-    <section class="hero">
-      <div class="kicker">Mathematics</div>
-      <h1>Zhiwu Wang</h1>
-      <p class="subtitle">Notes and relavent information</p>
+    <main>
 
-      <div class="intro-text">
-        <p class="lead">
-          I am an undergraduate student at University of Michigan. My research interests include algebraic geometry, algebraic number theory, and representation theory.
-        </p>
+        <section class="intro">
 
-        <p class="lead">
-          This site collects my relavant information and math notes.
-        </p>
-      </div>
-    </section>
+            <div class="portrait">
+                <!-- Uncomment when your photograph is ready. -->
+                <!-- <img src="./portrait.jpg" alt="Zhiwu Wang"> -->
+            </div>
 
-    <section class="section">
-      <div class="section-header">
-        <h2>Pages</h2>
-        <span>Selected entry points</span>
-      </div>
+            <article>
+                <h1>Zhiwu Wang</h1>
 
-      <div class="grid">
-        <article class="card">
-          <div>
-            <h3>Notes</h3>
-            <p>
-              Course notes, reading summaries, and expository mathematics.
-            </p>
-          </div>
-          <a href="./notes.html">Visit notes</a>
-        </article>
+                <div class="bio">
+                    <p>
+                        I’m a 2nd year math major at the
+                        University of Michigan. I’m especially interested
+                        in algebraic geometry and arithmetic geometry!
+                    </p>
+                </div>
+            </article>
 
-        <article class="card">
-          <div>
-            <h3>Projects</h3>
-            <p>
-              Longer-form writeups and independent explorations.
-            </p>
-          </div>
-          <a href="./projects.html">View projects</a>
-        </article>
+        </section>
 
-        <article class="card">
-          <div>
-            <h3>CV</h3>
-            <p>
-              Academic background, current interests, and related experience.
-            </p>
-          </div>
-          <a href="./cv.html">Open CV</a>
-        </article>
-      </div>
-    </section>
-  </div>
-</main>
+        <figure>
+            <picture>
+                <source
+                    media="(max-width: 580px)"
+                    srcset="./vertical.svg">
 
-<footer>
-  <p>© Zhiwu Wang</p>
-</footer>
+                <img
+                    src="./blowup.svg"
+                    alt="Blow-up of the affine plane at the origin">
+            </picture>
+        </figure>
+
+    </main>
 
 </body>
 </html>
