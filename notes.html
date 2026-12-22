@@ -105,6 +105,17 @@
             margin: 0.75em 0;
         }
 
+        .note-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.1em;
+        }
+
+        .instructor {
+            color: #64716f;
+            font-size: 0.85em;
+        }
+
         .date {
             color: #64716f;
             font-size: 0.9em;
@@ -164,16 +175,26 @@
 
             <ul>
                 <li>
-                    <a href="./notes/math631.pdf">
-                        Math 631 — Algebraic Geometry I
-                    </a>
+                    <div class="note-info">
+                        <a href="./notes/math631.pdf">
+                            Math 631 — Algebraic Geometry I
+                        </a>
+                        <span class="instructor">
+                            Instructor: Aaron Pixton
+                        </span>
+                    </div>
                     <span class="date">Fall 2026</span>
                 </li>
 
                 <li>
-                    <a href="./notes/math614.pdf">
-                        Math 614 — Commutative Algebra
-                    </a>
+                    <div class="note-info">
+                        <a href="./notes/math614.pdf">
+                            Math 614 — Commutative Algebra
+                        </a>
+                        <span class="instructor">
+                            Instructor: Alex Perry
+                        </span>
+                    </div>
                     <span class="date">Fall 2026</span>
                 </li>
             </ul>
