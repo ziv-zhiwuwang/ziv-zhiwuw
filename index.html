@@ -23,14 +23,22 @@
             src: url("fonts/lmroman17-regular.otf");
         }
 
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            margin: clamp(1.5rem, 4vh, 3rem) auto;
+            margin: 0 auto;
+            padding: 3vh 0 2vh;
             width: min(88%, 950px);
+            min-height: 100svh;
             background: #f9f9f6;
             color: #202c30;
             font-family: "Latin Modern", Georgia, serif;
             font-size: clamp(18px, 1.5vw, 20px);
             line-height: 1.55;
+            display: flex;
+            flex-direction: column;
         }
 
         /* Navigation */
@@ -40,8 +48,8 @@
             justify-content: center;
             flex-wrap: wrap;
             gap: clamp(1em, 5vw, 2.5em);
-            padding-bottom: 1em;
-            margin-bottom: clamp(2rem, 6vh, 4rem);
+            padding-bottom: 0.75em;
+            margin-bottom: 4vh;
             border-bottom: 1px solid #bccac6;
             font-size: 1.08em;
         }
@@ -54,6 +62,14 @@
 
         a:hover {
             color: #182e31;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            gap: 2vh;
         }
 
         /* Introduction */
@@ -82,10 +98,11 @@
 
         .portrait {
             position: relative;
+            width: min(100%, 29vh);
             aspect-ratio: 4 / 5;
             background: #e4e9e6;
-            align-self: start;
-            margin-top: 0.45em;
+            align-self: center;
+            justify-self: start;
         }
 
         .portrait::before,
@@ -117,19 +134,21 @@
 
         figure {
             width: min(100%, 650px);
-            margin: clamp(2rem, 5vh, 4rem) auto 0;
+            margin: 1vh auto;
         }
 
         figure img {
             display: block;
             width: 100%;
+            max-height: 30vh;
+            object-fit: contain;
         }
 
         /* Contact information */
 
         footer {
-            margin-top: clamp(2rem, 5vh, 3rem);
-            padding-top: 1em;
+            margin-top: 2vh;
+            padding-top: 0.8em;
             border-top: 1px solid #bccac6;
             text-align: center;
             font-size: 0.95em;
@@ -138,6 +157,19 @@
         /* Mobile layout */
 
         @media (max-width: 720px) {
+            body {
+                padding: 1.5rem 0;
+            }
+
+            nav {
+                margin-bottom: 2rem;
+            }
+
+            main {
+                gap: 1.5rem;
+                justify-content: flex-start;
+            }
+
             .intro {
                 row-gap: 1.2em;
             }
@@ -147,6 +179,7 @@
             }
 
             .portrait {
+                width: 100%;
                 margin: 0;
             }
 
@@ -162,8 +195,16 @@
                 margin: 0;
             }
 
+            figure {
+                margin: 1rem auto;
+            }
+
             figure img {
-                max-height: 52vh;
+                max-height: 48vh;
+            }
+
+            footer {
+                margin-top: 1.5rem;
             }
         }
     </style>
